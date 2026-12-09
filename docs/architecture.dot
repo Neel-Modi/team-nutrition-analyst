@@ -1,0 +1,34 @@
+digraph G {
+  rankdir=LR;
+  graph [fontname="Arial", fontsize=12, nodesep=0.4, ranksep=0.6, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#F2F5F9", color="#4A5A70", fontname="Arial", fontsize=11];
+  edge [color="#4A5A70", fontname="Arial", fontsize=9];
+
+  staff [label="Nutrition staff\n(browser)", shape=box, fillcolor="#FFFFFF"];
+  app [label="app.py\nStreamlit chat page"];
+  agent [label="agent.py\nGemini function calling\n+ MCP client\nretry with backoff"];
+  prompts [label="prompts.py\nsystem prompt, few-shot,\ntool and metric text", fillcolor="#FFFFFF"];
+  gemini [label="Gemini API\n(GEMINI_MODEL)", fillcolor="#E8F0FE"];
+  server [label="server.py  (MCP server, stdio)\nget_schema\nget_metric_definitions\nrun_readonly_sql"];
+  guard [label="guard.py\n1. single SELECT check\n2. read-only connection\n3. 200-row cap", fillcolor="#FCEFEA"];
+  db [label="nutrition.db (SQLite)\nathletes, meals,\ndaily_totals view", shape=cylinder];
+  logs [label="logs/tool_calls.jsonl\nlogs/errors.jsonl", shape=note, fillcolor="#FFFFFF"];
+  make [label="make_data.py\nsynthetic data\n30 athletes x 60 days", fillcolor="#FFFFFF"];
+  sheet [label="Project A sheet\nCSV export", fillcolor="#FFFFFF"];
+  loader [label="load_sheet_csv.py", fillcolor="#FFFFFF"];
+  evalx [label="eval/\n20 questions vs pandas\nunsafe requests\nguard and server tests", fillcolor="#FFFFFF"];
+
+  staff -> app [label="question"];
+  app -> staff [label="answer + SQL"];
+  app -> agent;
+  prompts -> agent [style=dashed];
+  agent -> gemini [label="prompt + tools"];
+  gemini -> agent [label="function calls / answer"];
+  agent -> server [label="MCP tool calls"];
+  server -> guard;
+  guard -> db [label="read only"];
+  agent -> logs;
+  make -> db;
+  sheet -> loader -> db;
+  evalx -> agent [style=dashed];
+}

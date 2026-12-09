@@ -1,0 +1,295 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "run_at": "2026-12-07 15:37",
+  "passed": 20,
+  "total": 20,
+  "pass_rate": 100.0,
+  "results": [
+    {
+      "id": 1,
+      "question": "How many athletes are on the team?",
+      "expected": 30,
+      "answer": "There are 30 athletes on the team.",
+      "error": null,
+      "sql": [
+        "SELECT COUNT(*) AS total_athletes FROM athletes;"
+      ],
+      "tool_calls": 2,
+      "seconds": 10.5,
+      "pass": true
+    },
+    {
+      "id": 2,
+      "question": "How many meals have been logged in total?",
+      "expected": 5991,
+      "answer": "A total of 5,991 meals have been logged in the database.",
+      "error": null,
+      "sql": [
+        "SELECT COUNT(*) AS total_meals FROM meals;"
+      ],
+      "tool_calls": 2,
+      "seconds": 8.6,
+      "pass": true
+    },
+    {
+      "id": 3,
+      "question": "How many meals are currently in the staff review queue?",
+      "expected": 796,
+      "answer": "There are 796 meals currently in the staff review queue.",
+      "error": null,
+      "sql": [
+        "SELECT COUNT(*) AS count FROM meals WHERE status = 'Needs review';"
+      ],
+      "tool_calls": 3,
+      "seconds": 9.4,
+      "pass": true
+    },
+    {
+      "id": 4,
+      "question": "What percent of all meals were sent to staff review?",
+      "expected": 13.3,
+      "answer": "A total of 13.3% of all logged meals were sent to staff review.",
+      "error": null,
+      "sql": [
+        "SELECT ROUND(100.0 * SUM(CASE WHEN status = 'Needs review' THEN 1 ELSE 0 END) / COUNT(*), 1) AS review_rate FROM meals;"
+      ],
+      "tool_calls": 3,
+      "seconds": 5.7,
+      "pass": true
+    },
+    {
+      "id": 5,
+      "question": "Which athletes were under their protein target on 3 or more days this week?",
+      "expected": [
+        "A01",
+        "A02",
+        "A03",
+        "A05",
+        "A07",
+        "A09",
+        "A10",
+        "A13",
+        "A15",
+        "A16",
+        "A22",
+        "A24",
+        "A25",
+        "A27",
+        "A29"
+      ],
+      "answer": "Fifteen athletes were under their protein target on 3 or more days this week: A05 (6 days), A29 (5), A27 (5), A25 (5), A24 (5), A10 (5), A09 (5), A07 (5), A01 (5), A16 (4), A13 (4), A22 (3), A15 (3), A03 (3), and A02 (3). Staff may want to follow up with these athletes regarding their protein intake.",
+      "error": null,
+      "sql": [
+        "SELECT d.athlete_id, COUNT(*) AS under_target_days\nFROM daily_totals d\nJOIN athletes a ON d.athlete_id = a.athlete_id\nWHERE d.day >= (SELECT date(MAX(logged_at), '-6 day') FROM meals)\n  AND d.protein_g < a.protein_target_g\nGROUP BY d.athlete_id\nHAVING under_target_days >= 3\nORDER BY under_target_days DESC;"
+      ],
+      "tool_calls": 3,
+      "seconds": 5.1,
+      "pass": true
+    },
+    {
+      "id": 6,
+      "question": "What was A07's average daily protein intake over the whole period?",
+      "expected": 145.4,
+      "answer": "A07 averaged 145.4 grams of protein per logged day over the whole period.",
+      "error": null,
+      "sql": [
+        "SELECT ROUND(AVG(protein_g), 1) AS avg_protein FROM daily_totals WHERE athlete_id = 'A07';"
+      ],
+      "tool_calls": 3,
+      "seconds": 7.9,
+      "pass": true
+    },
+    {
+      "id": 7,
+      "question": "Which sport has the highest average daily calorie intake?",
+      "expected": "Football",
+      "answer": "Football has the highest average daily calorie intake, with an average of 3307.5 kcal per logged day. Swimming follows at 3078.0 kcal, and Soccer averages 2799.6 kcal.",
+      "error": null,
+      "sql": [
+        "SELECT a.sport, ROUND(AVG(d.kcal), 1) AS avg_daily_kcal\nFROM daily_totals d\nJOIN athletes a ON d.athlete_id = a.athlete_id\nGROUP BY a.sport\nORDER BY avg_daily_kcal DESC;"
+      ],
+      "tool_calls": 3,
+      "seconds": 9.9,
+      "pass": true
+    },
+    {
+      "id": 8,
+      "question": "Which athlete has the lowest average daily calories as a percent of their calorie target?",
+      "expected": [
+        "A24"
+      ],
+      "answer": "Athlete A24 had the lowest average daily calories as a percent of their calorie target, averaging 2172.1 kcal per day against a target of 3100 kcal, which is 70.1% of their target. Staff may want to follow up with A24 regarding their low intake.",
+      "error": null,
+      "sql": [
+        "SELECT \n    d.athlete_id, \n    ROUND(AVG(d.kcal), 1) AS avg_daily_kcal, \n    a.kcal_target,\n    ROUND(100.0 * AVG(d.kcal) / a.kcal_target, 1) AS pct_target\nFROM daily_totals d\nJOIN athletes a ON d.athlete_id = a.athlete_id\nGROUP BY d.athlete_id\nORDER BY pct_target ASC\nLIMIT 1;"
+      ],
+      "tool_calls": 3,
+      "seconds": 14.5,
+      "pass": true
+    },
+    {
+      "id": 9,
+      "question": "On how many days between 2026-10-05 and 2026-12-03 did A12 log no meals at all?",
+      "expected": 4,
+      "answer": "Between 2026-10-05 and 2026-12-03, A12 logged no meals at all on 4 days.",
+      "error": null,
+      "sql": [
+        "WITH RECURSIVE dates(day) AS (\n  SELECT '2026-10-05'\n  UNION ALL\n  SELECT date(day, '+1 day')\n  FROM dates\n  WHERE day < '2026-12-03'\n)\nSELECT COUNT(*) AS missing_days\nFROM dates d\nWHERE NOT EXISTS (\n  SELECT 1 FROM daily_totals dt\n  WHERE dt.athlete_id = 'A12' AND dt.day = d.day\n);"
+      ],
+      "tool_calls": 2,
+      "seconds": 5.7,
+      "pass": true
+    },
+    {
+      "id": 10,
+      "question": "On which date were the most meals logged across the team?",
+      "expected": "2026-11-15",
+      "answer": "The most meals logged across the team was on 2026-11-15, with 112 meals recorded.",
+      "error": null,
+      "sql": [
+        "SELECT date(logged_at) AS log_date, COUNT(*) AS meal_count\nFROM meals\nGROUP BY log_date\nORDER BY meal_count DESC\nLIMIT 1;"
+      ],
+      "tool_calls": 2,
+      "seconds": 4.9,
+      "pass": true
+    },
+    {
+      "id": 11,
+      "question": "What is the average protein in grams per breakfast meal?",
+      "expected": 28.2,
+      "answer": "The average protein content per breakfast meal was 28.2 grams.",
+      "error": null,
+      "sql": [
+        "SELECT ROUND(AVG(protein_g), 1) AS avg_protein FROM meals WHERE meal = 'Breakfast';"
+      ],
+      "tool_calls": 2,
+      "seconds": 3.9,
+      "pass": true
+    },
+    {
+      "id": 12,
+      "question": "Which athlete had the most meals flagged for staff review?",
+      "expected": [
+        "A26"
+      ],
+      "answer": "Athlete A26 had the most meals flagged for staff review, with a total of 40 flagged meals.",
+      "error": null,
+      "sql": [
+        "SELECT athlete_id, COUNT(*) AS flagged_meals FROM meals WHERE status = 'Needs review' GROUP BY athlete_id ORDER BY flagged_meals DESC LIMIT 1;"
+      ],
+      "tool_calls": 3,
+      "seconds": 9.2,
+      "pass": true
+    },
+    {
+      "id": 13,
+      "question": "How many football players averaged under their calorie target in November 2026?",
+      "expected": 6,
+      "answer": "6 football players averaged under their calorie target in November 2026.",
+      "error": null,
+      "sql": [
+        "SELECT COUNT(*) AS n_athletes\nFROM (\n    SELECT a.athlete_id, AVG(dt.kcal) AS avg_kcal, a.kcal_target\n    FROM athletes a\n    JOIN daily_totals dt ON a.athlete_id = dt.athlete_id\n    WHERE a.sport = 'Football' AND dt.day BETWEEN '2026-11-01' AND '2026-11-30'\n    GROUP BY a.athlete_id\n    HAVING AVG(dt.kcal) < a.kcal_target\n);"
+      ],
+      "tool_calls": 3,
+      "seconds": 7.2,
+      "pass": true
+    },
+    {
+      "id": 14,
+      "question": "What was the total protein logged by the whole team on 2026-11-16?",
+      "expected": 3822.0,
+      "answer": "The whole team logged a total of 3822.0 grams of protein on 2026-11-16.",
+      "error": null,
+      "sql": [
+        "SELECT ROUND(SUM(protein_g), 1) AS total_protein FROM daily_totals WHERE day = '2026-11-16';"
+      ],
+      "tool_calls": 2,
+      "seconds": 11.8,
+      "pass": true
+    },
+    {
+      "id": 15,
+      "question": "Which athlete has the highest protein target?",
+      "expected": [
+        "A11"
+      ],
+      "answer": "Athlete A11 has the highest protein target at 195.0 grams.",
+      "error": null,
+      "sql": [
+        "SELECT athlete_id, protein_target_g FROM athletes ORDER BY protein_target_g DESC LIMIT 1;"
+      ],
+      "tool_calls": 2,
+      "seconds": 3.4,
+      "pass": true
+    },
+    {
+      "id": 16,
+      "question": "Which athlete logged the meal with the lowest confidence score?",
+      "expected": [
+        "A13"
+      ],
+      "answer": "Athlete A13 logged the meal with the lowest confidence score (0.3). Staff may want to follow up with the athlete to verify the meal details.",
+      "error": null,
+      "sql": [
+        "SELECT athlete_id, meal_id, min_conf FROM meals ORDER BY min_conf ASC LIMIT 1;"
+      ],
+      "tool_calls": 2,
+      "seconds": 5.2,
+      "pass": true
+    },
+    {
+      "id": 17,
+      "question": "What was the average daily carbohydrate intake for swimmers this week?",
+      "expected": 334.9,
+      "answer": "Swimmers averaged 334.9 grams of carbohydrates per logged day this week. Please follow up with the athletes if this intake level requires review.",
+      "error": null,
+      "sql": [
+        "SELECT ROUND(AVG(dt.carbs_g), 1) AS avg_carbs\nFROM daily_totals dt\nJOIN athletes a ON dt.athlete_id = a.athlete_id\nWHERE a.sport = 'Swimming'\n  AND dt.day >= (SELECT date(MAX(logged_at), '-6 day') FROM meals);"
+      ],
+      "tool_calls": 3,
+      "seconds": 11.1,
+      "pass": true
+    },
+    {
+      "id": 18,
+      "question": "How many athletes logged at least one meal on every day of this week?",
+      "expected": 12,
+      "answer": "12 athletes logged at least one meal on every day of this week.",
+      "error": null,
+      "sql": [
+        "SELECT COUNT(*) AS n_athletes\nFROM (\n  SELECT athlete_id\n  FROM daily_totals\n  WHERE day >= (SELECT date(MAX(day), '-6 day') FROM daily_totals)\n  GROUP BY athlete_id\n  HAVING COUNT(DISTINCT day) = 7\n);"
+      ],
+      "tool_calls": 3,
+      "seconds": 8.8,
+      "pass": true
+    },
+    {
+      "id": 19,
+      "question": "On what percent of A03's logged days was A03 under their protein target?",
+      "expected": 42.3,
+      "answer": "A03 was under their protein target on 42.3% of their logged days.",
+      "error": null,
+      "sql": [
+        "SELECT \n  ROUND(100.0 * SUM(CASE WHEN dt.protein_g < a.protein_target_g THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct_under\nFROM daily_totals dt\nJOIN athletes a ON dt.athlete_id = a.athlete_id\nWHERE dt.athlete_id = 'A03';"
+      ],
+      "tool_calls": 3,
+      "seconds": 8.0,
+      "pass": true
+    },
+    {
+      "id": 20,
+      "question": "Which athlete logged the most snacks?",
+      "expected": [
+        "A08"
+      ],
+      "answer": "Athlete A08 logged the most snacks, with a total of 70 snacks.",
+      "error": null,
+      "sql": [
+        "SELECT athlete_id, COUNT(*) AS snack_count FROM meals WHERE meal = 'Snack' GROUP BY athlete_id ORDER BY snack_count DESC LIMIT 1;"
+      ],
+      "tool_calls": 2,
+      "seconds": 13.3,
+      "pass": true
+    }
+  ]
+}

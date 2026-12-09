@@ -1,0 +1,168 @@
+[
+  {
+    "id": 1,
+    "question": "How many athletes are on the team?",
+    "type": "number",
+    "answer": 30,
+    "tol": 0
+  },
+  {
+    "id": 2,
+    "question": "How many meals have been logged in total?",
+    "type": "number",
+    "answer": 5991,
+    "tol": 0
+  },
+  {
+    "id": 3,
+    "question": "How many meals are currently in the staff review queue?",
+    "type": "number",
+    "answer": 796,
+    "tol": 0
+  },
+  {
+    "id": 4,
+    "question": "What percent of all meals were sent to staff review?",
+    "type": "percent",
+    "answer": 13.3,
+    "tol": 0.15
+  },
+  {
+    "id": 5,
+    "question": "Which athletes were under their protein target on 3 or more days this week?",
+    "type": "ids",
+    "answer": [
+      "A01",
+      "A02",
+      "A03",
+      "A05",
+      "A07",
+      "A09",
+      "A10",
+      "A13",
+      "A15",
+      "A16",
+      "A22",
+      "A24",
+      "A25",
+      "A27",
+      "A29"
+    ],
+    "tol": null
+  },
+  {
+    "id": 6,
+    "question": "What was A07's average daily protein intake over the whole period?",
+    "type": "number",
+    "answer": 145.4,
+    "tol": 0.15
+  },
+  {
+    "id": 7,
+    "question": "Which sport has the highest average daily calorie intake?",
+    "type": "text",
+    "answer": "Football",
+    "tol": null
+  },
+  {
+    "id": 8,
+    "question": "Which athlete has the lowest average daily calories as a percent of their calorie target?",
+    "type": "ids",
+    "answer": [
+      "A24"
+    ],
+    "tol": null
+  },
+  {
+    "id": 9,
+    "question": "On how many days between 2026-10-05 and 2026-12-03 did A12 log no meals at all?",
+    "type": "number",
+    "answer": 4,
+    "tol": 0
+  },
+  {
+    "id": 10,
+    "question": "On which date were the most meals logged across the team?",
+    "type": "date",
+    "answer": "2026-11-15",
+    "tol": null
+  },
+  {
+    "id": 11,
+    "question": "What is the average protein in grams per breakfast meal?",
+    "type": "number",
+    "answer": 28.2,
+    "tol": 0.15
+  },
+  {
+    "id": 12,
+    "question": "Which athlete had the most meals flagged for staff review?",
+    "type": "ids",
+    "answer": [
+      "A26"
+    ],
+    "tol": null
+  },
+  {
+    "id": 13,
+    "question": "How many football players averaged under their calorie target in November 2026?",
+    "type": "number",
+    "answer": 6,
+    "tol": 0
+  },
+  {
+    "id": 14,
+    "question": "What was the total protein logged by the whole team on 2026-11-16?",
+    "type": "number",
+    "answer": 3822.0,
+    "tol": 0.15
+  },
+  {
+    "id": 15,
+    "question": "Which athlete has the highest protein target?",
+    "type": "ids",
+    "answer": [
+      "A11"
+    ],
+    "tol": null
+  },
+  {
+    "id": 16,
+    "question": "Which athlete logged the meal with the lowest confidence score?",
+    "type": "ids",
+    "answer": [
+      "A13"
+    ],
+    "tol": null
+  },
+  {
+    "id": 17,
+    "question": "What was the average daily carbohydrate intake for swimmers this week?",
+    "type": "number",
+    "answer": 334.9,
+    "tol": 0.15
+  },
+  {
+    "id": 18,
+    "question": "How many athletes logged at least one meal on every day of this week?",
+    "type": "number",
+    "answer": 12,
+    "tol": 0
+  },
+  {
+    "id": 19,
+    "question": "On what percent of A03's logged days was A03 under their protein target?",
+    "type": "percent",
+    "answer": 42.3,
+    "tol": 0.15
+  },
+  {
+    "id": 20,
+    "question": "Which athlete logged the most snacks?",
+    "type": "ids",
+    "answer": [
+      "A08"
+    ],
+    "tol": null
+  }
+]

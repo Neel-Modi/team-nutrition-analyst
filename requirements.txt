@@ -1,0 +1,6 @@
+mcp==2.3.0
+google-genai==3.7.0
+pandas==3.0.5
+streamlit==1.68.0
+python-dotenv==1.2.3
+httpx2==2.18.1

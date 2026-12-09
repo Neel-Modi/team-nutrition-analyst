@@ -1,0 +1,5 @@
+logged_at,athlete_id,meal,items (Gemini),kcal,protein_g,carbs_g,fat_g,min_conf,status
+2026-11-16 12:41,A07,Lunch,"grilled chicken breast 150 g, white rice 200 g, broccoli 80 g",536,53.8,61.7,6.3,0.86,Logged automatically
+2026-11-16 08:05,A12,Breakfast,"scrambled eggs 120 g, whole wheat toast 60 g",329,19.6,26.9,13.3,0.81,Logged automatically
+2026-11-16 19:22,A03,Dinner,"beef burrito 350 g, sauce 40 g (no USDA match)",700,28.4,77.0,29.1,0.42,Needs staff review
+2026-11-17 15:10,A07,Snack,"banana 120 g, chocolate milk 350 g",400,12.5,66.0,9.4,0.88,Logged automatically
